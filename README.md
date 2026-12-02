@@ -226,7 +226,7 @@ buildwatch analyze fixtures/xcodebuild-test-failure.log --owners off
 - `compare`: build-over-build diff between two JSON reports (regressed/resolved/persisting/changed), exits 1 on regression for CI gating
 - Markdown, JSON, and terminal output
 - build command wrapper for `make`, `xcodebuild`, or generic shell commands
-- `simulate`: a toy model of a build scheduler. It runs 5 hardcoded sample jobs on a fixed worker pool and reports total time and critical path. It does not read your real builds and is not a distributed scheduler
+- `simulate`: a model of a build scheduler. It runs 5 hardcoded sample jobs on a fixed worker pool and reports total time and critical path. It does not read your real builds and is not a distributed scheduler
 - fixtures for compiler, linker, simulator, and test failures
 - Swift XCTest coverage for the classifier, stack parser, and scheduler
 - `version` command: prints build version and platform info
@@ -262,7 +262,7 @@ ReportWriter
   - json
 ```
 
-The repo also includes `SchedulerSimulation`, a toy model over 5 hardcoded sample jobs. It is a demo of dependency and worker-pool scheduling, not a model of any real build system.
+The repo also includes `SchedulerSimulation`, a model over 5 sample jobs. It demos dependency and worker-pool scheduling.
 
 </details>
 
