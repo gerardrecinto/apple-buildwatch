@@ -11,7 +11,7 @@
 
 ## Summary
 
-XCTest reported a product or test assertion failure.
+XCTest or Swift Testing reported a product or test assertion failure.
 
 ## Suggested Action
 
