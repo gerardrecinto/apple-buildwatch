@@ -44,7 +44,7 @@ ownership_source: git-history heuristic
 ownership_evidence: keyword "media" matched in: Sources/MediaPlaybackTests.swift
 
 summary:
-  XCTest reported a product or test assertion failure.
+  XCTest or Swift Testing reported a product or test assertion failure.
 
 suggested_action:
   Open the failing test, compare recent git changes, and confirm whether the failure reproduces locally.
@@ -162,7 +162,7 @@ swift run buildwatch analyze fixtures/xcodebuild-compiler-error.log
 |---|---|
 | `compiler_error` | unresolved identifier, type mismatch, SwiftCompile failed |
 | `linker_error` | undefined symbols, duplicate symbol, linker command failed |
-| `test_failure` | XCTest assertion or `** TEST FAILED **` |
+| `test_failure` | XCTest assertions, `** TEST FAILED **`, or Swift Testing `✘` failure lines |
 | `flaky_test_candidate` | async timeout or intermittent signal |
 | `simulator_failure` | CoreSimulator failure or simctl boot timeout |
 | `code_signing_failure` | provisioning profile or signing certificate |
