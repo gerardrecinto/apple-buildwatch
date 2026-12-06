@@ -71,7 +71,13 @@ struct BuildWatchCLI {
         }
         let format = value(after: "--format", in: options) ?? "terminal"
         let ownersMode = value(after: "--owners", in: options) ?? "auto"
-        let result = try BuildRunner().run(command: command)
+        let timeout = try positiveNumber(after: "--timeout", in: options, default: BuildRunner.defaultTimeout)
+        let maxLogBytes = try positiveInteger(after: "--max-log-bytes", in: options, default: BuildRunner.defaultMaximumLogBytes)
+        let result = try BuildRunner().run(
+            command: command,
+            timeout: timeout,
+            maxLogBytes: maxLogBytes
+        )
         let gitProvider = GitContextProvider()
         let git = gitProvider.readGitContext()
         let repoRoot = ownersMode == "off" ? nil : gitProvider.repositoryRoot()
@@ -172,6 +178,22 @@ struct BuildWatchCLI {
         return args[index + 1]
     }
 
+    private static func positiveNumber(after flag: String, in args: [String], default defaultValue: Double) throws -> Double {
+        guard args.contains(flag) else { return defaultValue }
+        guard let raw = value(after: flag, in: args), let number = Double(raw), number.isFinite, number > 0 else {
+            throw BuildWatchError.usage("run needs a positive number of seconds after \(flag)")
+        }
+        return number
+    }
+
+    private static func positiveInteger(after flag: String, in args: [String], default defaultValue: Int) throws -> Int {
+        guard args.contains(flag) else { return defaultValue }
+        guard let raw = value(after: flag, in: args), let number = Int(raw), number > 0 else {
+            throw BuildWatchError.usage("run needs a positive byte count after \(flag)")
+        }
+        return number
+    }
+
     static let version = "1.2.1"
 
     private static var architecture: String {
@@ -189,13 +211,15 @@ struct BuildWatchCLI {
 
     Commands:
       buildwatch analyze <log-path> [--format terminal|json|markdown] [--owners auto|off]
-      buildwatch run [--format terminal|json|markdown] [--owners auto|off] -- <command> [args...]
+      buildwatch run [--format terminal|json|markdown] [--owners auto|off] [--timeout seconds] [--max-log-bytes bytes] -- <command> [args...]
       buildwatch compare <previous.json> <current.json> [--format terminal|json|markdown]
       buildwatch simulate [--workers N]
       buildwatch version
 
     run takes its own options before `--`. Everything after `--` is the
-    command to run.
+    command to run. It stops the command after 3600 seconds by default and
+    retains the last 1048576 output bytes. Use --timeout and --max-log-bytes
+    before `--` to change those limits.
 
     compare diffs two `analyze --format json` snapshots into one
     build-over-build transition: regressed, resolved, persisting (same
