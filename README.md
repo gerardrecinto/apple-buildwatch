@@ -262,7 +262,7 @@ ReportWriter
   - json
 ```
 
-The repo also includes `SchedulerSimulation`, a model over 5 sample jobs. It demos dependency and worker-pool scheduling.
+The repo also includes `SchedulerSimulation`, a model over 5 hardcoded sample jobs that demonstrates dependency and worker-pool scheduling.
 
 </details>
 
