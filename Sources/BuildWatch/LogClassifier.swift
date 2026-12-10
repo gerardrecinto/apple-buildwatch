@@ -26,8 +26,8 @@ public struct LogClassifier: Sendable {
         ),
         Rule(
             kind: .testFailure,
-            pattern: #"(?i)(Test Case .+ failed|XCTAssert|\*\* TEST FAILED \*\*)"#,
-            summary: "XCTest reported a product or test assertion failure.",
+            pattern: #"(?i)(Test Case .+ failed|XCTAssert|\*\* TEST FAILED \*\*|✘ Test .+ (?:recorded an issue|failed))"#,
+            summary: "XCTest or Swift Testing reported a product or test assertion failure.",
             action: "Open the failing test, compare recent git changes, and confirm whether the failure reproduces locally.",
             confidence: 0.91
         ),
