@@ -90,7 +90,7 @@ It does not:
 
 ```bash
 buildwatch analyze <log-path> [--format terminal|json|markdown] [--owners auto|off]
-buildwatch run [--format terminal|json|markdown] [--owners auto|off] -- <command> [args...]
+buildwatch run [--format terminal|json|markdown] [--owners auto|off] [--timeout seconds] [--max-log-bytes bytes] -- <command> [args...]
 buildwatch compare <previous.json> <current.json> [--format terminal|json|markdown]
 buildwatch simulate [--workers N]
 buildwatch version
@@ -103,6 +103,7 @@ buildwatch analyze fixtures/xcodebuild-test-failure.log --format markdown
 buildwatch analyze fixtures/make-linker-error.log
 buildwatch analyze fixtures/xcodebuild-test-failure.log --owners off
 buildwatch run -- make test
+buildwatch run --timeout 900 --max-log-bytes 2097152 -- xcodebuild test -scheme DemoApp
 buildwatch simulate
 buildwatch simulate --workers 1
 buildwatch version
@@ -113,6 +114,8 @@ buildwatch compare yesterday.json today.json
 ```
 
 `compare` diffs two `analyze --format json` snapshots into one transition: `regressed` (newly failing), `resolved` (newly passing), `persisting` (same failure kind both times), `changed` (still red, different failure kind than last time), or `stable`. It also flags an owner change between the two runs. Exits 1 on `regressed`, so it drops into a CI gate the same way `run`'s exit-code passthrough does.
+
+`run` stops a command after 3600 seconds by default and keeps at most the last 1048576 output bytes in memory. A timeout terminates the command and its process group, reports a timeout failure, and exits with status 124. When output exceeds the cap, the report says it was truncated and keeps the tail where build errors usually appear. Set `--timeout` and `--max-log-bytes` before `--` to adjust the limits.
 
 </details>
 

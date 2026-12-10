@@ -84,6 +84,24 @@ final class CLITests: XCTestCase {
         XCTAssertTrue(result.stdout.contains("test_failure"))
     }
 
+    func testRunTimeoutReportsFailureAndUses124ExitStatus() throws {
+        let result = try buildwatch([
+            "run", "--owners", "off", "--timeout", "0.1", "--max-log-bytes", "4096",
+            "--", "/bin/sh", "-c", "while :; do :; done"
+        ])
+
+        XCTAssertEqual(result.status, 124)
+        XCTAssertTrue(result.stdout.contains("timeout"), result.stdout)
+        XCTAssertTrue(result.stdout.contains("Command timed out after 0.1 seconds"), result.stdout)
+    }
+
+    func testRunRejectsNonPositiveTimeout() throws {
+        let result = try buildwatch(["run", "--timeout", "0", "--", "echo", "hello"])
+
+        XCTAssertEqual(result.status, 1)
+        XCTAssertTrue(result.stderr.contains("positive number of seconds"), result.stderr)
+    }
+
     func testAnalyzeMissingFileExitsOneWithPlainError() throws {
         let result = try buildwatch(["analyze", "/nonexistent/build.log"])
 

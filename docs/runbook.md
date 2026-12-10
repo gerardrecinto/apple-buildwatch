@@ -20,7 +20,10 @@ swift run buildwatch analyze fixtures/make-linker-error.log --format json
 ```bash
 swift run buildwatch run -- make test
 swift run buildwatch run -- xcodebuild test -scheme DemoApp
+swift run buildwatch run --timeout 900 --max-log-bytes 2097152 -- xcodebuild test -scheme DemoApp
 ```
+
+`run` defaults to a 3600-second timeout and retains up to 1048576 bytes from the end of combined stdout and stderr. Set `--timeout` and `--max-log-bytes` before `--` for longer builds or more diagnostics. A timeout terminates the command process group, reports a timeout failure, and exits with status 124.
 
 The command wrapper captures stdout, stderr, exit code, duration, git branch, git SHA, and changed files.
 
