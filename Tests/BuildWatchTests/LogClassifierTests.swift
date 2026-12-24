@@ -18,6 +18,25 @@ final class LogClassifierTests: XCTestCase {
         XCTAssertFalse(result.stackFrames.isEmpty)
     }
 
+    // Both Swift Testing fixtures are excerpts from a real `swift test` run
+    // using Xcode 27.2 (27B52), Apple Swift 6.4.2.
+    func testClassifiesSwiftTestingFailure() throws {
+        let log = try fixture("swift-testing-xcode-27.2-failure.log")
+        let result = LogClassifier().analyze(log: log)
+
+        XCTAssertEqual(result.failureKind, .testFailure)
+        XCTAssertTrue(result.evidence.contains { $0.text.contains("recorded an issue") })
+        XCTAssertTrue(result.evidence.contains { $0.text.contains("Test run") })
+    }
+
+    func testPassingSwiftTestingRunIsNotClassifiedAsFailure() throws {
+        let log = try fixture("swift-testing-xcode-27.2-passing.log")
+        let result = LogClassifier().analyze(log: log, exitCode: 0)
+
+        XCTAssertEqual(result.status, "passed")
+        XCTAssertEqual(result.failureKind, .unknown)
+    }
+
     func testClassifiesMakeLinkerError() throws {
         let log = try fixture("make-linker-error.log")
         let result = LogClassifier().analyze(log: log)

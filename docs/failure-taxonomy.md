@@ -6,7 +6,7 @@
 |---|---|---|
 | compiler_error | Swift or Objective-C file/line diagnostics | Inspect the first compiler error and recent source changes |
 | linker_error | undefined symbols, duplicate symbols, linker command failed | Check target membership, linked frameworks, and search paths |
-| test_failure | XCTest failure lines, assertion output | Open the failing test and verify local reproduction |
+| test_failure | XCTest and Swift Testing failure lines, assertion output | Open the failing test and verify local reproduction |
 | flaky_test_candidate | async timeout, intermittent signal | Retry once and compare recurrence history |
 | simulator_failure | simctl failure, CoreSimulator failure or timeout, boot timeout | Reset simulator runtime or move to a clean worker |
 | code_signing_failure | provisioning profile, signing certificate | Check signing identity, profile, team, and configuration |
